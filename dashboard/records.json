@@ -29,7 +29,14 @@
   "flags": [
    "NEW"
   ],
-  "score": 8
+  "score": 8,
+  "on_market": false,
+  "on_market_status": "OFF_MARKET",
+  "on_market_checked_at": "2026-12-26T17:07:02Z",
+  "arv_estimate": 191600,
+  "arv_status": "OFF_MARKET",
+  "arv_sqft": 896,
+  "arv_fetched_at": "2026-12-26T17:07:02Z"
  },
  {
   "doc_number": "CM-450790271000",
@@ -61,7 +68,14 @@
   "flags": [
    "NEW"
   ],
-  "score": 8
+  "score": 8,
+  "on_market": false,
+  "on_market_status": "SOLD",
+  "on_market_checked_at": "2026-12-26T18:06:57Z",
+  "arv_estimate": 492700,
+  "arv_status": "SOLD",
+  "arv_sqft": 2434,
+  "arv_fetched_at": "2026-12-26T18:06:57Z"
  },
  {
   "doc_number": "CM-350447024600",
@@ -93,7 +107,14 @@
   "flags": [
    "NEW"
   ],
-  "score": 8
+  "score": 8,
+  "on_market": false,
+  "on_market_status": "SOLD",
+  "on_market_checked_at": "2026-12-26T17:07:51Z",
+  "arv_estimate": 373299,
+  "arv_status": "SOLD",
+  "arv_sqft": 2091,
+  "arv_fetched_at": "2026-12-26T17:07:51Z"
  },
  {
   "doc_number": "CM-560163179300",
@@ -125,7 +146,14 @@
   "flags": [
    "NEW"
   ],
-  "score": 8
+  "score": 8,
+  "on_market": true,
+  "on_market_status": "PENDING",
+  "on_market_checked_at": "2026-12-26T17:07:54Z",
+  "arv_estimate": 776600,
+  "arv_status": "PENDING",
+  "arv_sqft": 2771,
+  "arv_fetched_at": "2026-12-26T17:07:54Z"
  },
  {
   "doc_number": "CM-400266019000",
@@ -157,7 +185,14 @@
   "flags": [
    "NEW"
   ],
-  "score": 8
+  "score": 8,
+  "on_market": false,
+  "on_market_status": "SOLD",
+  "on_market_checked_at": "2026-12-26T17:07:57Z",
+  "arv_estimate": 340883,
+  "arv_status": "SOLD",
+  "arv_sqft": 2336,
+  "arv_fetched_at": "2026-12-26T17:07:57Z"
  },
  {
   "doc_number": "CM-350560005200",
@@ -189,7 +224,14 @@
   "flags": [
    "NEW"
   ],
-  "score": 8
+  "score": 8,
+  "on_market": false,
+  "on_market_status": "OFF_MARKET",
+  "on_market_checked_at": "2026-12-26T17:08:00Z",
+  "arv_estimate": 511000,
+  "arv_status": "OFF_MARKET",
+  "arv_sqft": 2760,
+  "arv_fetched_at": "2026-12-26T17:08:00Z"
  },
  {
   "doc_number": "CM-130380530500",
@@ -221,7 +263,14 @@
   "flags": [
    "NEW"
   ],
-  "score": 8
+  "score": 8,
+  "on_market": false,
+  "on_market_status": "SOLD",
+  "on_market_checked_at": "2026-12-26T17:08:04Z",
+  "arv_estimate": 196992,
+  "arv_status": "SOLD",
+  "arv_sqft": 960,
+  "arv_fetched_at": "2026-12-26T17:08:04Z"
  },
  {
   "doc_number": "CM-330100032300",
@@ -253,7 +302,14 @@
   "flags": [
    "NEW"
   ],
-  "score": 8
+  "score": 8,
+  "on_market": false,
+  "on_market_status": "SOLD",
+  "on_market_checked_at": "2026-12-26T17:08:07Z",
+  "arv_estimate": 291700,
+  "arv_status": "SOLD",
+  "arv_sqft": 2200,
+  "arv_fetched_at": "2026-12-26T17:08:07Z"
  },
  {
   "doc_number": "CM-220249017900",
@@ -317,7 +373,14 @@
   "flags": [
    "NEW"
   ],
-  "score": 8
+  "score": 8,
+  "on_market": true,
+  "on_market_status": "FOR_SALE",
+  "on_market_checked_at": "2026-12-26T17:08:13Z",
+  "arv_estimate": 395900,
+  "arv_status": "FOR_SALE",
+  "arv_sqft": 3256,
+  "arv_fetched_at": "2026-12-26T17:08:13Z"
  },
  {
   "doc_number": "CM-550480076500",
@@ -349,7 +412,14 @@
   "flags": [
    "NEW"
   ],
-  "score": 8
+  "score": 8,
+  "on_market": false,
+  "on_market_status": "SOLD",
+  "on_market_checked_at": "2026-12-26T17:08:16Z",
+  "arv_estimate": 342000,
+  "arv_status": "SOLD",
+  "arv_sqft": 1536,
+  "arv_fetched_at": "2026-12-26T17:08:16Z"
  },
  {
   "doc_number": "CM-3562a0af96",
@@ -446,7 +516,14 @@
   "flags": [
    "NEW"
   ],
-  "score": 8
+  "score": 8,
+  "on_market": false,
+  "on_market_status": "SOLD",
+  "on_market_checked_at": "2026-12-26T17:08:59Z",
+  "arv_estimate": 220890,
+  "arv_status": "SOLD",
+  "arv_sqft": 2028,
+  "arv_fetched_at": "2026-12-26T17:08:59Z"
  },
  {
   "doc_number": "CM-250195003700",
@@ -478,7 +555,14 @@
   "flags": [
    "NEW"
   ],
-  "score": 8
+  "score": 8,
+  "on_market": false,
+  "on_market_status": "SOLD",
+  "on_market_checked_at": "2026-12-26T17:09:03Z",
+  "arv_estimate": 180200,
+  "arv_status": "SOLD",
+  "arv_sqft": 1456,
+  "arv_fetched_at": "2026-12-26T17:09:03Z"
  },
  {
   "doc_number": "CM-330100033200",
@@ -510,7 +594,14 @@
   "flags": [
    "NEW"
   ],
-  "score": 8
+  "score": 8,
+  "on_market": true,
+  "on_market_status": "FOR_SALE",
+  "on_market_checked_at": "2026-12-26T17:09:06Z",
+  "arv_estimate": 233700,
+  "arv_status": "FOR_SALE",
+  "arv_sqft": 1340,
+  "arv_fetched_at": "2026-12-26T17:09:06Z"
  },
  {
   "doc_number": "CM-780795004100",
@@ -542,7 +633,14 @@
   "flags": [
    "NEW"
   ],
-  "score": 8
+  "score": 8,
+  "on_market": false,
+  "on_market_status": "SOLD",
+  "on_market_checked_at": "2026-12-26T17:09:09Z",
+  "arv_estimate": 356800,
+  "arv_status": "SOLD",
+  "arv_sqft": 1844,
+  "arv_fetched_at": "2026-12-26T17:09:09Z"
  },
  {
   "doc_number": "CM-480712035200",
@@ -574,7 +672,14 @@
   "flags": [
    "NEW"
   ],
-  "score": 8
+  "score": 8,
+  "on_market": false,
+  "on_market_status": "SOLD",
+  "on_market_checked_at": "2026-12-26T17:09:12Z",
+  "arv_estimate": 358300,
+  "arv_status": "SOLD",
+  "arv_sqft": 1990,
+  "arv_fetched_at": "2026-12-26T17:09:12Z"
  },
  {
   "doc_number": "CM-150105001503",
@@ -606,7 +711,14 @@
   "flags": [
    "NEW"
   ],
-  "score": 8
+  "score": 8,
+  "on_market": false,
+  "on_market_status": "SOLD",
+  "on_market_checked_at": "2026-12-26T17:09:15Z",
+  "arv_estimate": 445671,
+  "arv_status": "SOLD",
+  "arv_sqft": 1744,
+  "arv_fetched_at": "2026-12-26T17:09:15Z"
  },
  {
   "doc_number": "CM-560220009700",
@@ -638,7 +750,14 @@
   "flags": [
    "NEW"
   ],
-  "score": 8
+  "score": 8,
+  "on_market": false,
+  "on_market_status": "FOR_RENT",
+  "on_market_checked_at": "2026-12-26T17:09:18Z",
+  "arv_estimate": 220100,
+  "arv_status": "FOR_RENT",
+  "arv_sqft": 1344,
+  "arv_fetched_at": "2026-12-26T17:09:18Z"
  },
  {
   "doc_number": "CM-520125007500",
@@ -702,7 +821,14 @@
   "flags": [
    "NEW"
   ],
-  "score": 8
+  "score": 8,
+  "on_market": true,
+  "on_market_status": "FOR_SALE",
+  "on_market_checked_at": "2026-12-26T17:09:25Z",
+  "arv_estimate": 2645041,
+  "arv_status": "FOR_SALE",
+  "arv_sqft": 7420,
+  "arv_fetched_at": "2026-12-26T17:09:25Z"
  },
  {
   "doc_number": "CM-350471073800",
@@ -734,7 +860,14 @@
   "flags": [
    "NEW"
   ],
-  "score": 8
+  "score": 8,
+  "on_market": false,
+  "on_market_status": "SOLD",
+  "on_market_checked_at": "2026-12-26T17:09:28Z",
+  "arv_estimate": 451500,
+  "arv_status": "SOLD",
+  "arv_sqft": 2340,
+  "arv_fetched_at": "2026-12-26T17:09:28Z"
  },
  {
   "doc_number": "CM-3585542230",
@@ -766,7 +899,10 @@
   "flags": [
    "NEW"
   ],
-  "score": 8
+  "score": 8,
+  "on_market": false,
+  "on_market_status": "SOLD",
+  "on_market_checked_at": "2026-12-26T17:09:31Z"
  },
  {
   "doc_number": "CM-130180111000",
@@ -798,7 +934,14 @@
   "flags": [
    "NEW"
   ],
-  "score": 8
+  "score": 8,
+  "on_market": false,
+  "on_market_status": "OFF_MARKET",
+  "on_market_checked_at": "2026-12-26T17:09:34Z",
+  "arv_estimate": 374600,
+  "arv_status": "OFF_MARKET",
+  "arv_sqft": 1626,
+  "arv_fetched_at": "2026-12-26T17:09:34Z"
  },
  {
   "doc_number": "CM-200175000200",
@@ -830,7 +973,14 @@
   "flags": [
    "NEW"
   ],
-  "score": 8
+  "score": 8,
+  "on_market": false,
+  "on_market_status": "SOLD",
+  "on_market_checked_at": "2026-12-26T17:09:37Z",
+  "arv_estimate": 1191834,
+  "arv_status": "SOLD",
+  "arv_sqft": 1938,
+  "arv_fetched_at": "2026-12-26T17:09:37Z"
  },
  {
   "doc_number": "CM-130225095500",
@@ -862,7 +1012,14 @@
   "flags": [
    "NEW"
   ],
-  "score": 8
+  "score": 8,
+  "on_market": true,
+  "on_market_status": "FOR_SALE",
+  "on_market_checked_at": "2026-12-26T17:09:40Z",
+  "arv_estimate": 297000,
+  "arv_status": "FOR_SALE",
+  "arv_sqft": 2375,
+  "arv_fetched_at": "2026-12-26T17:09:40Z"
  },
  {
   "doc_number": "CM-480780077500",
@@ -894,7 +1051,14 @@
   "flags": [
    "NEW"
   ],
-  "score": 8
+  "score": 8,
+  "on_market": false,
+  "on_market_status": "SOLD",
+  "on_market_checked_at": "2026-12-26T18:08:47Z",
+  "arv_estimate": 588200,
+  "arv_status": "SOLD",
+  "arv_sqft": 1892,
+  "arv_fetched_at": "2026-12-26T18:08:47Z"
  },
  {
   "doc_number": "CM-200115008800",
@@ -926,7 +1090,14 @@
   "flags": [
    "NEW"
   ],
-  "score": 8
+  "score": 8,
+  "on_market": false,
+  "on_market_status": "SOLD",
+  "on_market_checked_at": "2026-12-26T17:10:44Z",
+  "arv_estimate": 736000,
+  "arv_status": "SOLD",
+  "arv_sqft": 2716,
+  "arv_fetched_at": "2026-12-26T17:10:44Z"
  },
  {
   "doc_number": "CM-220216009600",
@@ -958,6 +1129,13 @@
   "flags": [
    "NEW"
   ],
-  "score": 8
+  "score": 8,
+  "on_market": false,
+  "on_market_status": "OFF_MARKET",
+  "on_market_checked_at": "2026-12-26T17:10:47Z",
+  "arv_estimate": 302300,
+  "arv_status": "OFF_MARKET",
+  "arv_sqft": 2572,
+  "arv_fetched_at": "2026-12-26T17:10:47Z"
  }
 ]
