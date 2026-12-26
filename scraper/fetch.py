@@ -31,7 +31,7 @@ CACHE = Path("data/cache")
 pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
 
 START_RE = re.compile(r"NOTICE OF [A-Z'’\[\] ]{0,40}SALE|Notice of (?:Substitute )?(?:Trustee|Foreclosure)[A-Za-z'’ ]{0,20}Sale"
-                      r"|NOTICE OF FORECLOSURE|APPOINTMENT OF SUB|NOTICE OF ACCELERATION|CAUSE NO")
+                      r"|NOTICE OF FORECLOSURE|Deed of Trust Date:|APPOINTMENT OF SUB|NOTICE OF ACCELERATION|CAUSE NO")
 SUFFIXES = {"JR", "SR", "II", "III", "IV", "AND", "SPOUSE", "HUSBAND", "WIFE"}
 
 
@@ -69,7 +69,9 @@ def read_pages(pdf):
 def split_blocks(pages):
     starts = [0]
     for i, text in enumerate(pages[1:], 1):
-        if START_RE.search(" ".join(text.split())[:500]) and not re.search(r"[Pp]age\s*[2-9]\s*of\s*\d", text):
+        flat = " ".join(text.split())
+        titled = START_RE.search(flat[:500]) or (re.search(r"Grantor\(s\)\s*:", flat) and re.search(r"Property Address\s*:", flat))
+        if titled and not re.search(r"[Pp]age\s*[2-9]\s*of\s*\d", text):
             starts.append(i)
     return ["\n".join(pages[a:b]) for a, b in zip(starts, starts[1:] + [len(pages)])]
 
@@ -110,19 +112,42 @@ def name_words(text):
     return {w for w in re.findall(r"[A-Z]{3,}", text.upper()) if w not in SUFFIXES}
 
 
-def match(drv, owner, street):
-    """(cad_row, flags) -- only unambiguous matches are accepted."""
+def numbers(text, word):
+    return set(re.findall(rf"\b(?:{word})\s*[-#]?\s*(\d+|[A-Z]\b)", text.upper()))
+
+
+def conflicts(block, legal):
+    """True when the account is plainly a different lot than the one in the notice."""
+    for word in ("LOTS?", "BLOCK|BLK"):
+        have, want = numbers(legal, word), numbers(block, word)
+        if have and want and not have & want:
+            return True
+    return False
+
+
+def confirms(block, legal):
+    """True when lot, block and subdivision name of the account all appear in the notice."""
+    words = [w for w in re.findall(r"[A-Z]{4,}", legal.upper().split(",")[0]) if w not in {"BLOCK", "PHASE", "UNIT", "ACRES"}]
+    return bool(numbers(legal, "LOTS?") & numbers(block, "LOTS?")) and not conflicts(block, legal) \
+        and bool(words) and all(w in block.upper() for w in words)
+
+
+def match(drv, owner, street, block):
+    """(cad_row, flags) -- only unambiguous matches that do not contradict the notice's lot are accepted."""
     if street:
         t = street.upper().split()
         if len(t) >= 2 and t[0].isdigit():
             name = " ".join(t[1:-1]) if len(t) > 2 else t[1]
-            rows = [r for r in cad_search(drv, {"StreetNumber": t[0], "StreetName": name}) if r["situs"].upper().startswith(t[0] + " ")]
+            rows = [r for r in cad_search(drv, {"StreetNumber": t[0], "StreetName": name})
+                    if r["situs"].upper().startswith(t[0] + " ") and not conflicts(block, r["legal"])]
             if len(rows) == 1:
                 differs = owner and not (name_words(owner) & name_words(rows[0]["owner"]))
                 return rows[0], (["OWNER DIFFERS FROM NOTICE - VERIFY"] if differs else [])
     if owner and re.search(r"\b(LLC|INC|LP|LTD|CORP)\b", owner, re.I):
         company = re.split(r",|\bLLC\b|\bINC\b|\bLP\b|\bLTD\b|\bCORP\b", owner, flags=re.I)[0].strip()
-        rows = cad_search(drv, {"OwnerName": company})
+        rows = [r for r in cad_search(drv, {"OwnerName": company}) if not conflicts(block, r["legal"])]
+        if len(rows) > 1:
+            rows = [r for r in rows if confirms(block, r["legal"])]
         if len(rows) == 1:
             return rows[0], ["ADDRESS MATCHED BY NAME - VERIFY"]
     elif owner:
@@ -134,8 +159,12 @@ def match(drv, owner, street):
             if not rows and first:        # account may be in the co-borrower's name only
                 rows = cad_search(drv, {"OwnerName": words[-1]})
                 rows = [r for r in rows if first & set(re.findall(r"[A-Z]+", r["owner"].upper()))]
+            rows = [r for r in rows if not conflicts(block, r["legal"])]
             if len(rows) > 1:
-                rows = [r for r in rows if first & set(re.findall(r"[A-Z]+", r["owner"].upper()))]
+                rows = [r for r in rows if confirms(block, r["legal"])] or \
+                       [r for r in rows if first & set(re.findall(r"[A-Z]+", r["owner"].upper()))]
+            if not rows:          # last name only, accepted only when lot, block and subdivision all agree
+                rows = [r for r in cad_search(drv, {"OwnerName": words[-1]}) if confirms(block, r["legal"])]
             if len(rows) == 1:
                 return rows[0], ["ADDRESS MATCHED BY NAME - VERIFY"]
     return None, []
@@ -144,8 +173,28 @@ def match(drv, owner, street):
 GRANTOR_RE = re.compile(r"(?:Grantor(?:\(s\))?\s*:\s*(.{5,70}?)\s+(?=Beneficiary|Original))|(?:executed by\s+(.{5,70}?),\s*(?:husband|as Borrower))")
 
 
+OWNER_RES = [re.compile(p) for p in (
+    r"Mortgagor\(s\)\s*:\s*[\d/]{6,10}\s+(.{4,110}?)\s+Original\b",
+    r"WHEREAS,? on [A-Za-z]+ \d{1,2}, ?\d{4}, (.{4,110}?),? (?:HUSBAND AND WIFE|A MARRIED|AS GRANTOR)",
+    r"executed by ([A-Z][A-Za-z .']{3,60}?)\s*\(.{0,3}Borrower",
+)]
+
+
+def address_of(block):
+    street, city, zip_, _ = np.extract_address(block)
+    if not street:
+        m = re.search(r"(?:Property Address|commonly known as|Reported Address)\W{0,4}(\d{1,6} [A-Za-z0-9 .'#]+?),?\s+"
+                      r"(New Braunfels|Canyon Lake|Spring Branch|Bulverde|Garden Ridge|Fischer|San Antonio),?\s+(?:TX|Texas)\s*(\d{5})?",
+                      " ".join(block.split()), re.I)
+        if m:
+            street, city, zip_ = m.group(1), m.group(2).title(), m.group(3) or ""
+    return street, city, zip_
+
+
 def owner_of(block):
-    owner = np.extract_owner(block) or ""
+    flat = " ".join(block.split())
+    found = next((m.group(1) for m in (rx.search(flat) for rx in OWNER_RES) if m), "")
+    owner = found or np.extract_owner(block) or ""
     if not owner:
         m = GRANTOR_RE.search(" ".join(block.split()))
         owner = (m.group(1) or m.group(2)) if m else ""
@@ -182,7 +231,7 @@ def main():
             done = set()
             for block in blocks:
                 owner = owner_of(block)
-                street, city, zip_, _ = np.extract_address(block)
+                street, city, zip_ = address_of(block)
                 if not owner and not street:
                     log.info(f"  skipped, no name or address read: {' '.join(block.split())[:80]}")
                     continue
@@ -194,8 +243,8 @@ def main():
                 if known:
                     known["sale_date"] = sale.strftime("%m/%d/%Y")
                     continue
-                row, flags = match(drv, owner, street)
-                if row and re.search(r"\bCONDO", row["legal"], re.I):
+                row, flags = match(drv, owner, street, block)
+                if re.search(r"\bCONDOMINIUM PROJECT\b", block, re.I) or (row and re.search(r"\bCONDO", row["legal"], re.I)):
                     continue
                 if row:
                     legal = row["legal"]
