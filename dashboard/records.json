@@ -14,7 +14,7 @@
   "days_until_sale": 10,
   "lender": "",
   "loan_amount": "70000.00",
-  "loan_date": "",
+  "loan_date": "08/24/2018",
   "prop_id": "550480040000",
   "appraised_value": "164410",
   "notice_key": "54e6491e08",
@@ -59,8 +59,7 @@
   "run_ts": "2026-12-26T17:00:02Z",
   "is_new": true,
   "flags": [
-   "NEW",
-   "ADDRESS MATCHED BY NAME - VERIFY"
+   "NEW"
   ],
   "score": 8
  },
@@ -156,8 +155,7 @@
   "run_ts": "2026-12-26T17:00:02Z",
   "is_new": true,
   "flags": [
-   "NEW",
-   "ADDRESS MATCHED BY NAME - VERIFY"
+   "NEW"
   ],
   "score": 8
  },
@@ -189,8 +187,7 @@
   "run_ts": "2026-12-26T17:00:02Z",
   "is_new": true,
   "flags": [
-   "NEW",
-   "ADDRESS MATCHED BY NAME - VERIFY"
+   "NEW"
   ],
   "score": 8
  },
@@ -222,8 +219,7 @@
   "run_ts": "2026-12-26T17:00:02Z",
   "is_new": true,
   "flags": [
-   "NEW",
-   "ADDRESS MATCHED BY NAME - VERIFY"
+   "NEW"
   ],
   "score": 8
  },
@@ -287,8 +283,7 @@
   "run_ts": "2026-12-26T17:00:02Z",
   "is_new": true,
   "flags": [
-   "NEW",
-   "ADDRESS MATCHED BY NAME - VERIFY"
+   "NEW"
   ],
   "score": 8
  },
@@ -417,8 +412,7 @@
   "run_ts": "2026-12-26T17:00:02Z",
   "is_new": true,
   "flags": [
-   "NEW",
-   "ADDRESS MATCHED BY NAME - VERIFY"
+   "NEW"
   ],
   "score": 8
  },
@@ -482,8 +476,7 @@
   "run_ts": "2026-12-26T17:00:02Z",
   "is_new": true,
   "flags": [
-   "NEW",
-   "ADDRESS MATCHED BY NAME - VERIFY"
+   "NEW"
   ],
   "score": 8
  },
@@ -547,8 +540,7 @@
   "run_ts": "2026-12-26T17:00:02Z",
   "is_new": true,
   "flags": [
-   "NEW",
-   "ADDRESS MATCHED BY NAME - VERIFY"
+   "NEW"
   ],
   "score": 8
  },
@@ -644,8 +636,7 @@
   "run_ts": "2026-12-26T17:00:02Z",
   "is_new": true,
   "flags": [
-   "NEW",
-   "ADDRESS MATCHED BY NAME - VERIFY"
+   "NEW"
   ],
   "score": 8
  },
@@ -677,8 +668,7 @@
   "run_ts": "2026-12-26T17:00:02Z",
   "is_new": true,
   "flags": [
-   "NEW",
-   "ADDRESS MATCHED BY NAME - VERIFY"
+   "NEW"
   ],
   "score": 8
  },
@@ -710,8 +700,7 @@
   "run_ts": "2026-12-26T17:00:02Z",
   "is_new": true,
   "flags": [
-   "NEW",
-   "ADDRESS MATCHED BY NAME - VERIFY"
+   "NEW"
   ],
   "score": 8
  },
@@ -807,8 +796,7 @@
   "run_ts": "2026-12-26T17:00:02Z",
   "is_new": true,
   "flags": [
-   "NEW",
-   "ADDRESS MATCHED BY NAME - VERIFY"
+   "NEW"
   ],
   "score": 8
  },
@@ -840,8 +828,7 @@
   "run_ts": "2026-12-26T17:00:02Z",
   "is_new": true,
   "flags": [
-   "NEW",
-   "ADDRESS MATCHED BY NAME - VERIFY"
+   "NEW"
   ],
   "score": 8
  },
@@ -873,8 +860,7 @@
   "run_ts": "2026-12-26T17:00:02Z",
   "is_new": true,
   "flags": [
-   "NEW",
-   "ADDRESS MATCHED BY NAME - VERIFY"
+   "NEW"
   ],
   "score": 8
  },
