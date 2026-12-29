@@ -1137,5 +1137,37 @@
   "arv_status": "OFF_MARKET",
   "arv_sqft": 2572,
   "arv_fetched_at": "2026-12-26T17:10:47Z"
+ },
+ {
+  "doc_number": "CM-ece9f77cfa",
+  "county": "comal",
+  "type": "NOF",
+  "source": "comal_pdf",
+  "owner": "",
+  "address": "405 Lost Oak",
+  "city": "Canyon Lake",
+  "zip": "78133",
+  "date_filed": "",
+  "legal_desc": "",
+  "sale_date": "01/05/2027",
+  "days_until_sale": 7,
+  "lender": "",
+  "loan_amount": "70000.00",
+  "loan_date": "",
+  "prop_id": "",
+  "appraised_value": "",
+  "notice_key": "ece9f77cfa",
+  "pdf_url": "https://www.comalcounty.gov/DocumentCenter/View/9664/January-5th-2027-Foreclosure-Sales",
+  "ghl_tag": "comal_lead",
+  "dash_dispo": "new",
+  "ghl_pushed": false,
+  "ghl_id": "",
+  "duplicate": false,
+  "run_ts": "2026-12-29T18:00:28Z",
+  "is_new": true,
+  "flags": [
+   "NEW"
+  ],
+  "score": 8
  }
 ]
